@@ -1,0 +1,6 @@
+name: YouTube MitM 去广告
+desc: 解密 googlevideo.com，复刻 Shadowrocket 配置的 MITM 段
+http:
+  mitm:
+    - "*.googlevideo.com"
+    - "*.google.cn"
