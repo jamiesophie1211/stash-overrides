@@ -1,0 +1,41 @@
+#!name=国产 App 去开屏广告
+#!desc=拦截百度网盘、微博、B站、知乎、贴吧、小红书等 App 的开屏/启动广告请求（REJECT），需开启 MITM 并信任证书。
+#!author=jamiesophie1211
+#!category=AdBlock
+
+[MITM]
+hostname = %APPEND% pan.baidu.com, nsclick.baidu.com, mobads.baidu.com, mobads-logs.baidu.com, adx.baidu.com, cpro.baidu.com, api.weibo.cn, sdkapp.uve.weibo.com, wbapp.uve.weibo.com, bootrealtime.mobile.sina.cn, app.bilibili.com, api.bilibili.com, cm.bilibili.com, api.zhihu.com, tieba.baidu.com, c.tieba.baidu.com, edith.xiaohongshu.com, ads.xiaohongshu.com
+
+[Rule]
+# 百度网盘 / 百度系开屏与广告 SDK
+DOMAIN,nsclick.baidu.com,REJECT
+DOMAIN,mobads.baidu.com,REJECT
+DOMAIN,mobads-logs.baidu.com,REJECT
+DOMAIN,adx.baidu.com,REJECT
+DOMAIN,cpro.baidu.com,REJECT
+URL-REGEX,^https?://pan\.baidu\.com/.*(splash|advert|adconfig),REJECT
+
+# 微博开屏广告
+DOMAIN,sdkapp.uve.weibo.com,REJECT
+DOMAIN,wbapp.uve.weibo.com,REJECT
+DOMAIN-SUFFIX,uve.weibo.com,REJECT
+DOMAIN,bootrealtime.mobile.sina.cn,REJECT
+URL-REGEX,^https?://api\.weibo\.cn/.*(splash|advert|ad/),REJECT
+
+# B站（哔哩哔哩）开屏广告
+DOMAIN,cm.bilibili.com,REJECT
+DOMAIN-SUFFIX,cm.bilibili.com,REJECT
+URL-REGEX,^https?://app\.bilibili\.com/x/v2/splash,REJECT
+URL-REGEX,^https?://api\.bilibili\.com/x/v2/splash,REJECT
+URL-REGEX,^https?://app\.bilibili\.com/x/v2/ad,REJECT
+
+# 知乎开屏广告
+URL-REGEX,^https?://api\.zhihu\.com/.*(launch|commercial|splash|ad/),REJECT
+
+# 百度贴吧开屏广告
+URL-REGEX,^https?://c\.tieba\.baidu\.com/.*(splash|advert|adconfig),REJECT
+URL-REGEX,^https?://tieba\.baidu\.com/.*(splash|advert),REJECT
+
+# 小红书开屏广告
+DOMAIN,ads.xiaohongshu.com,REJECT
+URL-REGEX,^https?://edith\.xiaohongshu\.com/.*(splash|advert|ad/),REJECT
