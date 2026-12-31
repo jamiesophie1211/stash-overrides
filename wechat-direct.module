@@ -1,0 +1,8 @@
+#!name=WeChat Direct
+#!desc=WeChat direct, rest proxy
+[Rule]
+DOMAIN-SUFFIX,weixin.qq.com,DIRECT
+DOMAIN-SUFFIX,wechat.com,DIRECT
+DOMAIN-SUFFIX,wx.qq.com,DIRECT
+DOMAIN-SUFFIX,qq.com,DIRECT
+FINAL,PROXY
