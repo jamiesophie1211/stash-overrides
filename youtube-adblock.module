@@ -1,12 +1,8 @@
 #!name=YouTube AdBlock
-#!desc=MITM googlevideo
+#!desc=MITM googlevideo, reject QUIC
 [MITM]
 hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com
 [Rule]
+AND,((PROTOCOL,UDP),(DOMAIN-SUFFIX,googlevideo.com)),REJECT
+AND,((PROTOCOL,UDP),(DOMAIN,youtubei.googleapis.com)),REJECT
 DOMAIN-SUFFIX,googlevideo.com,PROXY
-
-
-
-
-
-
