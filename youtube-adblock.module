@@ -1,6 +1,12 @@
 #!name=YouTube AdBlock
 #!desc=MITM googlevideo
 [MITM]
-hostname = *.googlevideo.com
+hostname = %APPEND% *.googlevideo.com, youtubei.googleapis.com
 [Rule]
 DOMAIN-SUFFIX,googlevideo.com,PROXY
+
+
+
+
+
+
