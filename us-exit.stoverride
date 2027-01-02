@@ -1,0 +1,24 @@
+name: US Exit
+desc: Domestic direct, all foreign traffic exits via US SOCKS5 chained through subscription group. Fill server/port/username/password locally in Stash, do not share filled copy.
+proxies:
+  - name: Rola-US
+    type: socks5
+    server: YOUR_US_SERVER
+    port: YOUR_US_PORT
+    username: YOUR_USERNAME
+    password: YOUR_PASSWORD
+    udp: true
+    dialer-proxy: 飞鸟云
+proxy-groups:
+  - name: 美国出口
+    type: select
+    proxies: [Rola-US]
+rules:
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - DOMAIN-SUFFIX,ip138.com,DIRECT
+  - DOMAIN-SUFFIX,ip.cn,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,美国出口
