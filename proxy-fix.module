@@ -1,0 +1,23 @@
+#!name=Proxy Fix (skk/ippure/wsj)
+#!desc=Force PROXY for ip.skk.moe, ippure.com detection APIs and cn.wsj.com + DataDome captcha. Put at TOP of module list, above direct_list.
+[Rule]
+# ip.skk.moe: page + ipv4/ipv6 detection APIs (ipv4-ip.api.skk.moe etc.) + flag CDN
+DOMAIN-SUFFIX,skk.moe,PROXY
+# skk.moe cross-check sources
+DOMAIN-SUFFIX,ip.sb,PROXY
+DOMAIN-SUFFIX,ip.cn,PROXY
+DOMAIN-SUFFIX,ip138.com,PROXY
+DOMAIN-SUFFIX,ipinfo.io,PROXY
+# ippure.com: page + api.ippure.com + its IP sources
+DOMAIN-SUFFIX,ippure.com,PROXY
+DOMAIN-SUFFIX,ipapi.co,PROXY
+DOMAIN-SUFFIX,ipip.net,PROXY
+DOMAIN-SUFFIX,999831.xyz,PROXY
+# cn.wsj.com: main + static + Dow Jones services + DataDome captcha (was FINAL,DIRECT = blocked)
+DOMAIN-SUFFIX,wsj.com,PROXY
+DOMAIN-SUFFIX,wsj.net,PROXY
+DOMAIN-SUFFIX,wsj-asia.com,PROXY
+DOMAIN-SUFFIX,dowjones.com,PROXY
+DOMAIN-SUFFIX,dowjones.io,PROXY
+DOMAIN-SUFFIX,captcha-delivery.com,PROXY
+DOMAIN-SUFFIX,datadome.co,PROXY
