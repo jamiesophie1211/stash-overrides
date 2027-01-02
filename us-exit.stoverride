@@ -3,8 +3,8 @@ desc: Domestic direct, all foreign traffic exits via US SOCKS5 chained through s
 proxies:
   - name: Rola-US
     type: socks5
-    server: YOUR_US_SERVER
-    port: YOUR_US_PORT
+    server: example.com
+    port: 1080
     username: YOUR_USERNAME
     password: YOUR_PASSWORD
     udp: true
