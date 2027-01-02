@@ -21,3 +21,5 @@ DOMAIN-SUFFIX,dowjones.com,PROXY
 DOMAIN-SUFFIX,dowjones.io,PROXY
 DOMAIN-SUFFIX,captcha-delivery.com,PROXY
 DOMAIN-SUFFIX,datadome.co,PROXY
+# WebRTC STUN leak: ippure reads real WiFi IP via STUN UDP, reject it
+DOMAIN-KEYWORD,stun,REJECT
